@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kestrel | Warranty Claim Review</title>
+<style>
+:root {
+  --navy: #14243a;
+  --blue: #2563eb;
+  --bg: #f3f6fb;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: #172033;
+}
+header {
+  background: var(--navy);
+  color: white;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+header h1 { margin: 0; font-size: 21px; }
+header span { color: #cbd5e1; font-size: 13px; }
+.container { max-width: 1100px; margin: 30px auto; padding: 0 18px; }
+.intro { margin-bottom: 22px; }
+.intro h2 { margin-bottom: 6px; }
+.intro p { color: var(--muted); margin-top: 0; }
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: 0 3px 12px rgba(15,23,42,.04);
+}
+.card h3 { margin-top: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 10px;
+  font: inherit;
+  font-size: 14px;
+  background: white;
+}
+textarea { min-height: 75px; resize: vertical; }
+.field { margin-bottom: 14px; }
+.full { grid-column: 1 / -1; }
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: var(--blue);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }
+.secondary { background: #e8eef8; color: var(--navy); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.result { display: none; }
+.score {
+  font-size: 42px;
+  font-weight: 800;
+  margin: 12px 0 4px;
+}
+.risk {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.low { background: #dcfce7; color: #166534; }
+.medium { background: #fef3c7; color: #92400e; }
+.high { background: #fee2e2; color: #991b1b; }
+.result-section { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 14px; }
+.result-section h4 { margin: 0 0 9px; }
+ul { padding-left: 20px; line-height: 1.6; }
+.notice {
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 18px;
+}
+.error { color: #b91c1c; font-size: 13px; margin-top: 12px; }
+footer { text-align: center; padding: 25px; color: var(--muted); font-size: 12px; }
+@media(max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+  header { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>KESTREL <span>Warranty Intelligence</span></h1>
+  <span>Claim Review Workspace</span>
+</header>
+
+<main class="container">
+  <div class="intro">
+    <h2>Warranty Claim Risk Review</h2>
+    <p>Enter claim details to generate an experimental fraud-risk assessment.</p>
+  </div>
+
+  <div class="layout">
+    <section class="card">
+      <h3>Claim information</h3>
+      <form id="claimForm">
+        <div class="grid">
+          <div class="field">
+            <label for="claim_id">Claim ID</label>
+            <input id="claim_id" value="WC711348" required>
+          </div>
+          <div class="field">
+            <label for="submitted_at">Submitted at</label>
+            <input id="submitted_at" value="2026-07-01 00:41:00" required>
+          </div>
+          <div class="field">
+            <label for="partner_id">Partner ID</label>
+            <input id="partner_id" value="SP3219" required>
+          </div>
+          <div class="field">
+            <label for="sku">Product SKU</label>
+            <input id="sku" value="KH-MG-03" required>
+          </div>
+          <div class="field">
+            <label for="product_serial">Product serial</label>
+            <input id="product_serial" value="KH395147108">
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" value="Lucknow" required>
+          </div>
+          <div class="field">
+            <label for="days_since_purchase">Days since purchase</label>
+            <input id="days_since_purchase" type="number" min="0" value="577" required>
+          </div>
+          <div class="field">
+            <label for="claim_amount_inr">Claim amount (₹)</label>
+            <input id="claim_amount_inr" type="number" min="0.01" step="0.01" value="3730" required>
+          </div>
+          <div class="field">
+            <label for="list_price_inr">Product list price (₹)</label>
+            <input id="list_price_inr" type="number" min="0.01" step="0.01" value="5398" required>
+          </div>
+          <div class="field">
+            <label for="warranty_months">Warranty (months)</label>
+            <input id="warranty_months" type="number" min="1" value="24" required>
+          </div>
+          <div class="field">
+            <label for="customer_prior_claims">Previous customer claims</label>
+            <input id="customer_prior_claims" type="number" min="0" value="1" required>
+          </div>
+          <div class="field">
+            <label for="onboarded_date">Partner onboarded date</label>
+            <input id="onboarded_date" value="2025-01-17" required>
+          </div>
+          <div class="field">
+            <label for="photo_attached">Photo attached?</label>
+            <select id="photo_attached"><option>Y</option><option>N</option></select>
+          </div>
+          <div class="field">
+            <label for="partner_inspected">Partner inspected?</label>
+            <select id="partner_inspected"><option>Y</option><option>N</option></select>
+          </div>
+          <div class="field">
+            <label for="source">Source</label>
+            <select id="source"><option>crm</option><option>zoho</option></select>
+          </div>
+          <div class="field">
+            <label for="partner_type">Partner type</label>
+            <input id="partner_type" value="franchise" required>
+          </div>
+          <div class="field">
+            <label for="family">Product family</label>
+            <input id="family" value="Mixer Grinder" required>
+          </div>
+          <div class="field">
+            <label for="claim_description">Claim description</label>
+            <textarea id="claim_description">power button not working</textarea>
+          </div>
+          <div class="field">
+            <label for="inspector_note">Inspector note</label>
+            <textarea id="inspector_note">Minor fault, part swapped</textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="analyseBtn" type="submit">Analyse claim</button>
+          <button class="secondary" type="reset">Reset form</button>
+        </div>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Risk assessment</h3>
+      <p class="muted">The prediction will appear here after analysis.</p>
+      <div id="result" class="result" aria-live="polite">
+        <div class="muted">Claim ID</div>
+        <strong id="resultId"></strong>
+        <div class="score" id="score"></div>
+        <span id="risk" class="risk"></span>
+
+        <div class="result-section">
+          <h4>Recommended next step</h4>
+          <p id="recommendation"></p>
+        </div>
+        <div class="result-section">
+          <h4>Risk indicators</h4>
+          <ul id="reasons"></ul>
+        </div>
+        <div class="notice">
+          Experimental model output only. A risk score is not proof of fraud.
+          Do not automatically reject or delay a claim based only on this result.
+          A trained employee must review the evidence and applicable policy.
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>Kestrel Warranty Claim Review · Experimental decision-support prototype</footer>
+
+<script>
+const form = document.getElementById("claimForm");
+const errorBox = document.getElementById("error");
+const button = document.getElementById("analyseBtn");
+
+function value(id) {
+  return document.getElementById(id).value;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  errorBox.textContent = "";
+  button.disabled = true;
+  button.textContent = "Analysing...";
+
+  const payload = {
+    claim_id: value("claim_id"),
+    submitted_at: value("submitted_at"),
+    partner_id: value("partner_id"),
+    sku: value("sku"),
+    product_serial: value("product_serial"),
+    days_since_purchase: Number(value("days_since_purchase")),
+    claim_amount_inr: Number(value("claim_amount_inr")),
+    photo_attached: value("photo_attached"),
+    partner_inspected: value("partner_inspected"),
+    claim_description: value("claim_description"),
+    inspector_note: value("inspector_note"),
+    customer_prior_claims: Number(value("customer_prior_claims")),
+    source: value("source"),
+    city: value("city"),
+    onboarded_date: value("onboarded_date"),
+    partner_type: value("partner_type"),
+    family: value("family"),
+    list_price_inr: Number(value("list_price_inr")),
+    warranty_months: Number(value("warranty_months"))
+  };
+
+  try {
+    const response = await fetch("/predict", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.detail ? JSON.stringify(data.detail) : "Request failed");
+    }
+
+    document.getElementById("result").style.display = "block";
+    document.querySelector(".card .muted").style.display = "none";
+    document.getElementById("resultId").textContent = data.claim_id;
+    document.getElementById("score").textContent =
+      (data.fraud_risk_score * 100).toFixed(2) + "%";
+
+    const risk = document.getElementById("risk");
+    risk.textContent = data.risk_category + " risk";
+    risk.className = "risk " + data.risk_category.toLowerCase();
+
+    document.getElementById("recommendation").textContent = data.recommendation;
+
+    const list = document.getElementById("reasons");
+    list.replaceChildren();
+    data.reasons.forEach(reason => {
+      const item = document.createElement("li");
+      item.textContent = reason;
+      list.appendChild(item);
+    });
+  } catch (error) {
+    errorBox.textContent = "Could not analyse claim: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Analyse claim";
+  }
+});
+</script>
+</body>
+</html>
